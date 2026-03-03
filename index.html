@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HavenXnexusMC - Premium Minecraft SMP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Orbitron', sans-serif;
+            background: linear-gradient(135deg, #0a0a23 0%, #2d1b69 50%, #1a0033 100%);
+            color: #fff; overflow-x: hidden;
+        }
+        nav { background: rgba(0,0,0,0.8); padding: 1rem; position: fixed; width: 100%; top: 0; z-index: 10; }
+        nav ul { display: flex; justify-content: center; list-style: none; }
+        nav li { margin: 0 1.5rem; }
+        nav a { color: #ffd700; text-decoration: none; font-weight: 700; font-size: 1.1rem; }
+        .hero {
+            height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding-top: 80px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><radialGradient id="g" cx="50%" cy="50%"><stop offset="0%" stop-color="%23ff00ff11"/><stop offset="100%" stop-color="%23000000"/></radialGradient></defs><rect width="100" height="100" fill="url(%23g)"/></svg>') repeat;
+        }
+        h1 { font-size: 4rem; background: linear-gradient(45deg, #ff00ff, #ffd700); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 1rem; }
+        .ranks { padding: 5rem 2rem; max-width: 1400px; margin: 0 auto; }
+        .ranks h2 { text-align: center; font-size: 3rem; margin-bottom: 4rem; color: #ffd700; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .rank-box {
+            background: linear-gradient(145deg, rgba(138,43,226,0.8), rgba(255,215,0,0.2)); border: 2px solid #ffd700; border-radius: 20px; padding: 2rem; text-align: center; transition: all 0.3s; position: relative; overflow: hidden;
+        }
+        .rank-box:hover { transform: scale(1.05); box-shadow: 0 20px 40px rgba(255,215,0,0.4); }
+        .rank-icon { font-size: 4rem; margin-bottom: 1rem; }
+        .price { font-size: 2.5rem; color: #ffd700; font-weight: 900; margin: 1rem 0; }
+        .premium { background: #ff4500; color: white; padding: 0.5rem 1rem; border-radius: 50px; font-size: 0.9rem; margin-bottom: 1rem; display: inline-block; }
+        .buy-btn { background: linear-gradient(45deg, #ff00ff, #ffd700); color: black; border: none; padding: 1rem 2rem; border-radius: 50px; font-weight: 700; font-size: 1.1rem; cursor: pointer; transition: 0.3s; }
+        .buy-btn:hover { transform: scale(1.1); }
+        .support { position: fixed; bottom: 2rem; right: 2rem; background: #00ff88; color: black; padding: 1rem; border-radius: 50%; font-size: 1.5rem; cursor: pointer; box-shadow: 0 10px 30px rgba(0,255,136,0.5); z-index: 100; }
+        .payment-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 200; justify-content: center; align-items: center; }
+        .modal-content { background: linear-gradient(145deg, #2d1b69, #0a0a23); padding: 3rem; border-radius: 20px; text-align: center; max-width: 500px; }
+        @media (max-width: 768px) { h1 { font-size: 2.5rem; } .grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#ranks">Ranks</a></li>
+            <li><a href="#about">About SMP</a></li>
+        </ul>
+    </nav>
+    <section id="home" class="hero">
+        <h1>🔥 HavenXnexusMC</h1>
+        <p style="font-size: 1.5rem;">Premium Minecraft SMP | Join the Nexus</p>
+        <div class="premium" style="font-size: 1.2rem;">HXNMC Premium Ranks Unlocked!</div>
+    </section>
+    <section id="ranks" class="ranks">
+        <h2>Premium Ranks</h2>
+        <div class="grid">
+            <div class="rank-box">
+                <div class="rank-icon">🛠️</div>
+                <div class="price">₹89</div>
+                <div class="premium">Copper</div>
+                <p>Basic Tools Access</p>
+                <button class="buy-btn" onclick="openPayment('Copper')">Buy Now</button>
+            </div>
+            <div class="rank-box">
+                <div class="rank-icon">👑</div>
+                <div class="price">₹99</div>
+                <premium>Ruby</premium>
+                <p>Ruby Tools + Homes</p>
+                <button class="buy-btn" onclick="openPayment('Ruby')">Buy Now</button>
+            </div>
+            <div class="rank-box">
+                <div class="rank-icon">💎</div>
+                <div class="price">₹109</div>
+                <div class="premium">Emerald</div>
+                <p>Emerald Gear + Fly</p>
+                <button class="buy-btn" onclick="openPayment('Emerald')">Buy Now</button>
+            </div>
+            <div class="rank-box">
+                <div class="rank-icon">⭐</div>
+                <div class="price">₹119</div>
+                <div class="premium">Sapphire</div>
+                <p>Sapphire Kit + Claims</p>
+                <button class="buy-btn" onclick="openPayment('Sapphire')">Buy Now</button>
+            </div>
+            <div class="rank-box">
+                <div class="rank-icon">⚡</div>
+                <div class="price">₹179</div>
+                <div class="premium">Diamond</div>
+                <p>Diamond Everything + VIP</p>
+                <button class="buy-btn" onclick="openPayment('Diamond')">Buy Now</button>
+            </div>
+            <div class="rank-box">
+                <div class="rank-icon">🌟</div>
+                <div class="price">₹199</div>
+                <div class="premium">Legend</div>
+                <p>Ultimate Legend Perks</p>
+                <button class="buy-btn" onclick="openPayment('Legend')">Buy Now</button>
+            </div>
+        </div>
+    </section>
+    <div class="support" onclick="toggleSupport()">💬</div>
+    <div id="paymentModal" class="payment-modal">
+        <div class="modal-content">
+            <h3 id="selectedRank">Select Rank</h3>
+            <p>Secure Payment via Razorpay/Paytm</p>
+            <input type="text" placeholder="Enter Minecraft IGN" style="width:100%; padding:1rem; margin:1rem 0; border-radius:10px; border:1px solid #ffd700;">
+            <button class="buy-btn" style="width:100%;" onclick="processPayment()">Pay Now</button>
+            <button onclick="closePayment()" style="margin-top:1rem; padding:0.5rem 1rem; background:#666;">Cancel</button>
+        </div>
+    </div>
+    <script>
+        function openPayment(rank) {
+            document.getElementById('selectedRank').textContent = rank + ' Rank';
+            document.getElementById('paymentModal').style.display = 'flex';
+        }
+        function closePayment() { document.getElementById('paymentModal').style.display = 'none'; }
+        function processPayment() { alert('Redirecting to Payment Gateway... (Demo)'); closePayment(); }
+        function toggleSupport() { window.open('https://discord.gg/yourserver', '_blank'); }
+    </script>
+</body>
+</html>
